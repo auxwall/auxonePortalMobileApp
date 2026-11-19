@@ -1,0 +1,56 @@
+{
+  "cli": {
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "environment": "development",
+      "channel": "development",
+      "node": "24.22.1",
+      "env": {
+        "AUXONE_VARIANT": "preview"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "environment": "preview",
+      "channel": "preview",
+      "node": "24.22.1",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "AUXONE_VARIANT": "preview"
+      }
+    },
+    "ios-simulator": {
+      "extends": "development",
+      "ios": {
+        "simulator": true
+      }
+    },
+    "production": {
+      "distribution": "store",
+      "environment": "production",
+      "channel": "production",
+      "node": "24.22.1",
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "AUXONE_VARIANT": "store"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "draft"
+      },
+      "ios": {}
+    }
+  }
+}

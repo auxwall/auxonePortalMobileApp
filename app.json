@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "owner": "auxwall2",
+    "name": "Aux One Portal",
+    "slug": "ae.auxone.portal",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon-1024.png",
+    "scheme": "auxoneportal",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ae.auxone.portal"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-1024.png",
+        "backgroundColor": "#000000"
+      },
+      "package": "ae.auxone.portal"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/icon-1024.png"
+    }
+  }
+}

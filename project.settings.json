@@ -1,0 +1,10 @@
+{
+  "owner": "",
+  "projectId": "",
+  "ascAppId": "",
+  "androidPackage": "ae.auxone.portal",
+  "androidPreviewPackage": "ae.auxone.portal.workspace.test",
+  "iosBundle": "ae.auxone.portal",
+  "androidVersionCode": 2019,
+  "iosBuildNumber": "19"
+}
