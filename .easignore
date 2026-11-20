@@ -11,21 +11,10 @@ qa/
 *.log
 .env
 .env.*
-credentials/
-*.jks
-*.keystore
-*.p8
-*.p12
-credentials.json
-SOURCE_SHA256.json
-!project.settings.json
-
-android/
-ios/
-
+# credentials/
 # Individual local build credentials
-google-services*.json
-GoogleService-Info*.plist
+# google-services*.json
+# GoogleService-Info*.plist
 *.mobileprovision
 *.pem
 *.key

@@ -160,7 +160,7 @@ module.exports = ({ config }) => {
           android: {
             minSdkVersion: 24,
             targetSdkVersion: 36,
-            compileSdkVersion: 36,
+            compileSdkVersion: 37,
           },
         },
       ],

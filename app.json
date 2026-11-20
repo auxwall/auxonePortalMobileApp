@@ -2,7 +2,7 @@
   "expo": {
     "owner": "auxwall2",
     "name": "Aux One Portal",
-    "slug": "ae.auxone.portal",
+    "slug": "auxone-portal",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon-1024.png",
@@ -23,6 +23,17 @@
       "bundler": "metro",
       "output": "single",
       "favicon": "./assets/icon-1024.png"
+    },
+    "extra": {
+      "portalUrl": "",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "8db9ead4-81fd-4c06-9cdf-b4f62ba7c960"
+      }
     }
   }
 }
