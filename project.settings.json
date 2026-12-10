@@ -5,6 +5,6 @@
   "androidPackage": "ae.auxone.portal",
   "androidPreviewPackage": "ae.auxone.portal.workspace.test",
   "iosBundle": "ae.auxone.portal",
-  "androidVersionCode": 2019,
-  "iosBuildNumber": "19"
+  "androidVersionCode": 2020,
+  "iosBuildNumber": "22"
 }

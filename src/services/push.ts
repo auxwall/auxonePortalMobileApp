@@ -1,4 +1,4 @@
-import Constants, { ExecutionEnvironment } from "expo-constants";
+import Constants from "expo-constants";
 import * as Notifications from "expo-notifications";
 import {
   AndroidImportance,
@@ -11,21 +11,15 @@ import * as Application from "expo-application";
 import { Platform } from "react-native";
 import { type Api, type Row, VERSION } from "../core/types";
 
-export const isExpoGo =
-  Constants.appOwnership === "expo" ||
-  Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+export const isExpoGo = Constants.appOwnership === "expo";
 
 function getFirebase() {
   if (isExpoGo) return null;
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const app = require("@react-native-firebase/app");
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const messaging = require("@react-native-firebase/messaging");
-    return { app, messaging };
-  } catch {
-    return null;
-  }
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const app = require("@react-native-firebase/app");
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const messaging = require("@react-native-firebase/messaging");
+  return { app, messaging };
 }
 
 const CHANNEL = "auxone_alerts_v2",
@@ -288,9 +282,49 @@ export class PhoneAlerts {
         const messaging = fb.messaging.getMessaging();
         if (Platform.OS === "ios") {
           await fb.messaging.registerDeviceForRemoteMessages(messaging);
-          if (!(await fb.messaging.getAPNSToken(messaging)))
+          let apnsToken = await fb.messaging.getAPNSToken(messaging);
+          let apnsDiag = "";
+          if (!apnsToken) {
+            try {
+              const expoDeviceToken =
+                await Notifications.getDevicePushTokenAsync();
+              if (
+                typeof expoDeviceToken?.data === "string" &&
+                expoDeviceToken.data
+              ) {
+                await fb.messaging.setAPNSToken(
+                  messaging,
+                  expoDeviceToken.data,
+                  __DEV__ ? "sandbox" : "prod",
+                );
+                apnsToken = await fb.messaging.getAPNSToken(messaging);
+                if (!apnsToken)
+                  apnsDiag = "setAPNSToken succeeded but getAPNSToken is null";
+              } else {
+                apnsDiag = `expoDeviceToken=${String(expoDeviceToken?.data ?? "empty")}`;
+              }
+            } catch (err) {
+              apnsDiag = (err as Error)?.message || String(err);
+            }
+          }
+          if (!apnsToken) {
+            try {
+              await fb.messaging.unregisterDeviceForRemoteMessages(messaging);
+              await fb.messaging.registerDeviceForRemoteMessages(messaging);
+            } catch (err) {
+              if (!apnsDiag) apnsDiag = (err as Error)?.message || String(err);
+            }
+          }
+          for (let attempt = 0; !apnsToken && attempt < 8; attempt++) {
+            await new Promise((resolve) => setTimeout(resolve, 500));
+            if (!this.current(owner, gen)) return;
+            apnsToken = await fb.messaging.getAPNSToken(messaging);
+          }
+          if (!apnsToken)
             throw Error(
-              "Apple push registration is pending. Retry after APNs setup.",
+              apnsDiag
+                ? `Apple push registration failed: ${apnsDiag}`
+                : "Apple push registration is pending. Retry after APNs setup.",
             );
         }
         const old = await SecureStore.getItemAsync(bindingKey);

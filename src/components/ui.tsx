@@ -732,6 +732,65 @@ export function Empty({ text = "No records to show." }: { text?: string }) {
     </Card>
   );
 }
+function Avatar({
+  person,
+  size,
+  accessibilityLabel,
+}: {
+  person: Row;
+  size: number;
+  accessibilityLabel?: string;
+}) {
+  const { C } = useAppearance();
+  const { api } = usePortal();
+  const [failedKey, setFailedKey] = useState("");
+  const id = num(person.id ?? person.user_id ?? person.author_id),
+    name = str(
+      person.name ?? person.employee ?? person.author ?? person.author_name,
+      "",
+    ),
+    v = person.photo_version,
+    photoKey = `${id}:${v ?? ""}`,
+    failed = failedKey === photoKey;
+  return v && id && !failed ? (
+    <Image
+      accessibilityLabel={accessibilityLabel}
+      source={{
+        uri: api.endpoint("profile_photo.php", "", {
+          id,
+          v,
+        }),
+        headers: api.photoHeaders,
+      }}
+      onError={() => setFailedKey(photoKey)}
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+      }}
+    />
+  ) : (
+    <View
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        backgroundColor: C.pale,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <Txt
+        style={{
+          fontWeight: "700",
+          color: C.gold,
+        }}
+      >
+        {(name[0] ?? "A").toUpperCase()}
+      </Txt>
+    </View>
+  );
+}
 export function Person({
   person,
   small = false,
@@ -739,14 +798,10 @@ export function Person({
   person: Row;
   small?: boolean;
 }) {
-  const { C, S } = useAppearance();
-  const { api } = usePortal();
-  const [failed, setFailed] = useState(false);
-  const id = num(person.id ?? person.user_id ?? person.author_id),
-    name = str(
-      person.name ?? person.employee ?? person.author ?? person.author_name,
-    ),
-    v = person.photo_version;
+  const { S } = useAppearance();
+  const name = str(
+    person.name ?? person.employee ?? person.author ?? person.author_name,
+  );
   return (
     <View
       style={[
@@ -756,44 +811,11 @@ export function Person({
         },
       ]}
     >
-      {v && id && !failed ? (
-        <Image
-          accessibilityLabel={`${name} photo`}
-          source={{
-            uri: api.endpoint("profile_photo.php", "", {
-              id,
-              v,
-            }),
-            headers: api.photoHeaders,
-          }}
-          onError={() => setFailed(true)}
-          style={{
-            width: small ? 30 : 42,
-            height: small ? 30 : 42,
-            borderRadius: 30,
-          }}
-        />
-      ) : (
-        <View
-          style={{
-            width: small ? 30 : 42,
-            height: small ? 30 : 42,
-            borderRadius: 30,
-            backgroundColor: C.pale,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Txt
-            style={{
-              fontWeight: "700",
-              color: C.gold,
-            }}
-          >
-            {name[0]?.toUpperCase() ?? "A"}
-          </Txt>
-        </View>
-      )}
+      <Avatar
+        person={person}
+        size={small ? 30 : 42}
+        accessibilityLabel={`${name} photo`}
+      />
       <Txt
         style={{
           fontWeight: "700",
@@ -843,45 +865,7 @@ export function Team({ people }: { people: Row[] }) {
   );
 }
 function TeamPhoto({ person }: { person: Row }) {
-  const { C } = useAppearance();
-  const { api } = usePortal();
-  const [failed, setFailed] = useState(false);
-  return person.photo_version && !failed ? (
-    <Image
-      source={{
-        uri: api.endpoint("profile_photo.php", "", {
-          id: person.id,
-          v: person.photo_version,
-        }),
-        headers: api.photoHeaders,
-      }}
-      onError={() => setFailed(true)}
-      style={{
-        width: 36,
-        height: 36,
-        borderRadius: 25,
-      }}
-    />
-  ) : (
-    <View
-      style={{
-        width: 36,
-        height: 36,
-        borderRadius: 25,
-        backgroundColor: C.pale,
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <Txt
-        style={{
-          color: C.gold,
-        }}
-      >
-        {str(person.name)[0]}
-      </Txt>
-    </View>
-  );
+  return <Avatar person={person} size={36} />;
 }
 export function PeoplePicker({
   people,
@@ -1261,25 +1245,7 @@ export function Screen({
             accessibilityLabel="Settings"
             onPress={() => ctx.area("settings")}
           >
-            <View
-              style={{
-                width: 34,
-                height: 34,
-                backgroundColor: C.pale,
-                borderRadius: 20,
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <Txt
-                style={{
-                  color: C.gold,
-                  fontWeight: "800",
-                }}
-              >
-                {str(ctx.user?.name, "A")[0]}
-              </Txt>
-            </View>
+            <Avatar person={ctx.user ?? {}} size={34} />
           </Pressable>
         </View>
       )}

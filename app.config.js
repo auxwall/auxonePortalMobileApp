@@ -74,7 +74,7 @@ module.exports = ({ config }) => {
       versionCode: settings.androidVersionCode,
       ...(hasGoogle ? { googleServicesFile: google } : {}),
       adaptiveIcon: {
-        foregroundImage: "./assets/icon-1024.png",
+        foregroundImage: "./assets/android-icon-foreground.png",
         backgroundColor: "#000000",
       },
       blockedPermissions: [

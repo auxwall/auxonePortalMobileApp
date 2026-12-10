@@ -1,13 +1,11 @@
-import Constants, { ExecutionEnvironment } from "expo-constants";
+import Constants from "expo-constants";
 import { getValue, setValue } from "./storage";
 import { CryptoDigestAlgorithm, digestStringAsync } from "expo-crypto";
 import type { Workspace } from "../core/connection";
 import type { Row } from "../core/types";
 import { isWordPressPortal } from "../core/portal-url";
 
-const isExpoGo =
-  Constants.appOwnership === "expo" ||
-  Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+const isExpoGo = Constants.appOwnership === "expo";
 
 function getFirebaseAnalytics() {
   if (isExpoGo) return null;

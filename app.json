@@ -3,7 +3,7 @@
     "owner": "auxwall2",
     "name": "Aux One Portal",
     "slug": "auxone-portal",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "default",
     "icon": "./assets/icon-1024.png",
     "scheme": "auxoneportal",
@@ -14,7 +14,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/icon-1024.png",
+        "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundColor": "#000000"
       },
       "package": "ae.auxone.portal"
